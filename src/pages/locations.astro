@@ -13,7 +13,6 @@ const pageSeo = seo({
   path: '/locations',
 });
 
-// Steve: tol-office.webp stays off this page until the red awning no longer shows the previous doctor's name.
 const schema = buildPageSchema({
   description: pageSeo.description,
   path: '/locations',
@@ -28,15 +27,19 @@ const schema = buildPageSchema({
   title={pageSeo.title}
   description={pageSeo.description}
   path="/locations"
-  ogImage="/images/1920-chiro-004.webp"
-  ogImageAlt="Patient receiving a gentle chiropractic adjustment at Toledo Holistic Healthcare"
+  ogImage="/images/toledo-holistic-healthcare-office.webp"
+  ogImageAlt="Toledo Holistic Healthcare office with red awning at 2828 W Central Ave, Suite 1, Toledo, Ohio"
   schema={schema}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Locations', path: '/locations' },
   ]}
 >
-  <PageHero title="Our Toledo Location" image="/images/1920-chiro-004.webp" alt="Patient receiving a gentle chiropractic adjustment at Toledo Holistic Healthcare">
+  <PageHero
+    title="Our Toledo Location"
+    image="/images/toledo-holistic-healthcare-office.webp"
+    alt="Toledo Holistic Healthcare office with red awning at 2828 W Central Ave, Suite 1, Toledo, Ohio"
+  >
     <p>
       Toledo Holistic Healthcare is a chiropractic and acupuncture clinic located in Toledo. We serve Lucas County and the surrounding areas of NW Ohio.
     </p>
@@ -44,7 +47,16 @@ const schema = buildPageSchema({
 
   <section class="section-padding bg-white">
     <div class="container-narrow">
-      <article>
+      <article class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <figure class="overflow-hidden rounded-2xl bg-sage-100 border border-sage-200">
+          <img
+            src="/images/toledo-holistic-healthcare-office.webp"
+            alt="Toledo Holistic Healthcare exterior and red awning at 2828 W Central Ave, Suite 1, Toledo, Ohio"
+            width="1024"
+            height="768"
+            class="w-full aspect-[4/3] object-cover"
+          />
+        </figure>
         <div>
           <h2 class="text-2xl font-serif mb-4">Toledo Office</h2>
           <address class="not-italic text-warm-700 leading-relaxed mb-6">

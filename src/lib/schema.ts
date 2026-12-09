@@ -11,7 +11,7 @@ export interface SchemaOptions {
   service?: { name: string; description: string; slug: string };
   condition?: { name: string; description: string; slug: string };
   faqs?: FAQ[];
-  reviews?: { quote: string; author: string }[];
+  reviews?: { quote: string; author: string; rating?: number; source?: string }[];
   includePhysician?: boolean;
 }
 
@@ -34,7 +34,7 @@ export function clinicSchema(options: SchemaOptions = {}) {
     telephone: site.phoneTel,
     email: site.email,
     image: [
-      absoluteUrl('/images/1920-chiro-004.webp'),
+      absoluteUrl('/images/toledo-holistic-healthcare-office.webp'),
       ...(leadPractitioner.image ? [absoluteUrl(leadPractitioner.image)] : []),
     ],
     logo: absoluteUrl('/images/logo2.webp'),
@@ -180,11 +180,17 @@ export function faqPageSchema(faqs: FAQ[]) {
   };
 }
 
-export function reviewSchemas(reviews: { quote: string; author: string }[]) {
+export function reviewSchemas(reviews: { quote: string; author: string; rating?: number; source?: string }[]) {
   return reviews.map((review) => ({
     '@context': 'https://schema.org',
     '@type': 'Review',
     reviewBody: review.quote,
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: review.rating ?? 5,
+      bestRating: '5',
+      worstRating: '1',
+    },
     author: {
       '@type': 'Person',
       name: review.author,

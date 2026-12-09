@@ -47,8 +47,7 @@ export const faqs: FAQ[] = [
   {
     question: 'Where are you located and is there parking?',
     answer:
-      // Steve: confirm the suite awning lettering before adding Dr. Allen Beck's name. The old exterior photo still shows the previous doctor's name on the red awning.
-      'We are in Suite 1 at 2828 W Central Ave, Toledo, OH 43606, serving Toledo and NW Ohio. There is parking at the building. Spaces can be tight at busy times, but patients regularly find a spot. Look for the red awning on the suite.',
+      'We are in Suite 1 at 2828 W Central Ave, Toledo, OH 43606, serving Toledo and NW Ohio. There is parking at the building. Spaces can be tight at busy times, but patients regularly find a spot. Look for the red Toledo Holistic Healthcare awning on the suite.',
   },
   {
     question: 'Do you offer massage therapy?',

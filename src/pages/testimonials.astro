@@ -4,13 +4,14 @@ import CTABanner from '../components/CTABanner.astro';
 import PageHero from '../components/PageHero.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
 import { testimonials } from '../data/testimonials';
+import { site } from '../data/site';
 import { buildPageSchema } from '../lib/schema';
 import { seo } from '../lib/seo';
 
 const pageSeo = seo({
   title: 'Patient Testimonials — Toledo Holistic Healthcare',
   description:
-    'Patient testimonials for Toledo Holistic Healthcare. Chiropractic and acupuncture care in Toledo, NW Ohio.',
+    'Read 5-star Google reviews for Toledo Holistic Healthcare and Dr. Allen Beck. Chiropractic and acupuncture care in Toledo, NW Ohio.',
   path: '/testimonials',
 });
 
@@ -29,8 +30,8 @@ const schema = buildPageSchema({
   title={pageSeo.title}
   description={pageSeo.description}
   path="/testimonials"
-  ogImage="/images/1920-chiro-004.webp"
-  ogImageAlt="Patient receiving a gentle chiropractic adjustment at Toledo Holistic Healthcare"
+  ogImage="/images/toledo-holistic-healthcare-office.webp"
+  ogImageAlt="Toledo Holistic Healthcare office with red awning at 2828 W Central Ave, Suite 1, Toledo, Ohio"
   schema={schema}
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -38,22 +39,57 @@ const schema = buildPageSchema({
   ]}
 >
   <PageHero title="Patient Testimonials" image="/images/1920-chiro-004.webp" alt="Patient receiving a gentle chiropractic adjustment at Toledo Holistic Healthcare">
-    {testimonials.length > 0 && (
-      <p>
-        Hear from real patients who have experienced the difference of holistic, patient-centered care at Toledo Holistic Healthcare.
-      </p>
-    )}
+    <p>
+      Hear from real patients who have experienced the difference of holistic, patient-centered care at Toledo Holistic Healthcare.
+    </p>
   </PageHero>
 
-  {testimonials.length > 0 && (
-    <section class="section-padding bg-white">
-      <div class="container-narrow">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {testimonials.map((t) => <TestimonialCard quote={t.quote} author={t.author} />)}
+  <section class="section-padding bg-white">
+    <div class="container-narrow">
+      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-6 md:p-8 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2 mb-1">
+            <span class="text-2xl font-serif font-semibold text-sage-900">{site.googleReviews.ratingValue}</span>
+            <span class="text-amber-500 text-xl tracking-tight" aria-label={`${site.googleReviews.ratingValue} out of 5 stars`}>★★★★★</span>
+          </div>
+          <p class="text-warm-700 text-sm">
+            Based on {site.googleReviews.reviewCount} patient reviews on our Google Business Profile
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={site.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
+          >
+            Read All Reviews on Google
+          </a>
+          <a
+            href={site.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
+          >
+            Leave a Review
+          </a>
         </div>
       </div>
-    </section>
-  )}
+
+      {testimonials.length > 0 && (
+        <div
+          class:list={[
+            'grid grid-cols-1 gap-8',
+            testimonials.length === 1 ? 'max-w-2xl mx-auto' : 'md:grid-cols-2',
+          ]}
+        >
+          {testimonials.map((t) => (
+            <TestimonialCard quote={t.quote} author={t.author} rating={t.rating} source={t.source} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
 
   <CTABanner />
 </BaseLayout>

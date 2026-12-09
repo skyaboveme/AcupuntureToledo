@@ -27,7 +27,7 @@ export const site = {
   ],
   googleReviews: {
     ratingValue: '4.7',
-    reviewCount: 33,
+    reviewCount: 36,
     bestRating: '5',
   },
   region: 'Toledo and NW Ohio',

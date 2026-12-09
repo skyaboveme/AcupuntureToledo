@@ -178,8 +178,8 @@ Our holistic approach combines chiropractic adjustments, soft tissue therapies, 
   {
     slug: 'work-injuries',
     name: 'Work Injuries',
-    image: '/images/1000-chiro-071.webp',
-    imageAlt: 'Workers compensation chiropractic care for workplace injuries in Toledo, Ohio',
+    image: '/images/work-injuries-chiropractic.webp',
+    imageAlt: 'Worker experiencing lower back strain from workplace lifting and repetitive tasks — chiropractic care in Toledo, Ohio',
     seoTitle: 'Work Injury & Workers Comp Chiropractor in Toledo',
     seoDescription:
       'Chiropractic care for repetitive strain and workplace injuries in Toledo, OH. We work with workers compensation. Call 419-472-7055.',

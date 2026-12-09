@@ -194,13 +194,13 @@ const schema = buildPageSchema({
   <!-- Family care + office -->
   <section class="section-padding bg-white">
     <div class="container-narrow grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-      <figure class="overflow-hidden rounded-2xl">
+      <figure class="overflow-hidden rounded-2xl border border-sage-200">
         <img
-          src="/images/1920-chiro-004.webp"
-          alt="Patient receiving a gentle chiropractic adjustment at Toledo Holistic Healthcare"
-          width="1000"
-          height="1000"
-          class="w-full h-full object-cover"
+          src="/images/toledo-holistic-healthcare-office.webp"
+          alt="Toledo Holistic Healthcare office with red awning at 2828 W Central Ave, Suite 1, Toledo, Ohio"
+          width="1024"
+          height="768"
+          class="w-full aspect-[4/3] object-cover"
         />
       </figure>
       <div>
@@ -209,7 +209,7 @@ const schema = buildPageSchema({
           From newborns to grandparents, we provide gentle chiropractic and acupuncture care tailored to every stage of life. Dr. Allen Beck is a family-friendly provider who takes time to understand your body and your goals.
         </p>
         <p class="text-warm-700 leading-relaxed mb-6">
-          Visit our Toledo office at 2828 W Central Ave, Suite 1 — a convenient location serving Lucas County and NW Ohio.
+          Visit our Toledo office at 2828 W Central Ave, Suite 1 — look for our red Toledo Holistic Healthcare awning, conveniently located for Lucas County and NW Ohio.
         </p>
         <Button href="/about">Meet the Team</Button>
       </div>
@@ -219,15 +219,41 @@ const schema = buildPageSchema({
   {testimonials.length > 0 && (
     <section class="section-padding bg-cream-50">
       <div class="container-narrow">
-        <div class="text-center mb-12">
+        <div class="text-center mb-10">
           <h2 class="text-3xl md:text-4xl font-serif mb-4">What Our Patients Say</h2>
-          <p class="text-warm-700 text-lg">Real reviews from patients in Toledo and NW Ohio.</p>
+          <p class="text-warm-700 text-lg mb-5">Real 5-star Google reviews from patients in Toledo and NW Ohio.</p>
+          <a
+            href={site.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-white border border-sage-200 hover:border-teal-400 rounded-full px-5 py-2 text-sm font-medium text-sage-800 shadow-xs transition-colors"
+          >
+            <span class="text-amber-500 font-bold" aria-hidden="true">★★★★★</span>
+            <span>{site.googleReviews.ratingValue} rating on Google ({site.googleReviews.reviewCount} reviews)</span>
+          </a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.slice(0, 3).map((t) => <TestimonialCard quote={t.quote} author={t.author} />)}
+        <div
+          class:list={[
+            'grid grid-cols-1 gap-6',
+            testimonials.length === 1 && 'max-w-2xl mx-auto',
+            testimonials.length === 2 && 'md:grid-cols-2 max-w-4xl mx-auto',
+            testimonials.length >= 3 && 'md:grid-cols-3',
+          ]}
+        >
+          {testimonials.slice(0, 3).map((t) => (
+            <TestimonialCard quote={t.quote} author={t.author} rating={t.rating} source={t.source} />
+          ))}
         </div>
-        <div class="text-center mt-10">
-          <Button href="/testimonials" variant="outline">Read All Testimonials</Button>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+          <Button href="/testimonials" variant="outline">Read Testimonials</Button>
+          <a
+            href={site.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-teal-700 hover:text-teal-600 font-semibold text-sm"
+          >
+            See all {site.googleReviews.reviewCount} reviews on Google →
+          </a>
         </div>
       </div>
     </section>
